@@ -59,6 +59,35 @@ def label_text(text, size, loc, m, parent, max_width):
     return o
 
 
+def wrap_label(text, size, z, radius, m, parent, max_width):
+    """Text bent around a cylinder of `radius`, centred on the front at height z."""
+    import bmesh
+    cu = bpy.data.curves.new("label", "FONT")
+    cu.body, cu.size, cu.align_x, cu.align_y = text, size, "CENTER", "CENTER"
+    tmp = bpy.data.objects.new("tmp", cu)
+    bpy.context.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tmp)
+    width = max(v.co.x for v in me.vertices) - min(v.co.x for v in me.vertices)
+    k = min(1.0, max_width / width)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    for i in range(-30, 31):  # slice into narrow strips so faces can follow the curve
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(i * width / 60, 0, 0), plane_no=(1, 0, 0))
+    r = radius + 0.0003
+    for v in bm.verts:
+        x, y = v.co.x * k, v.co.y * k
+        v.co = (r * math.sin(x / radius), -r * math.cos(x / radius), z + y)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("label", me)
+    bpy.context.collection.objects.link(o)
+    o.parent = parent
+    me.materials.append(m)
+    return o
+
+
 def dressing(style, s, h):
     """Set pieces behind the product: glowing arch/ring for dark styles, soft floating shapes for light ones."""
     if style in ("luxury", "neon", "noir", "sunset"):
@@ -99,6 +128,7 @@ def build_product(kind, s, label, model):
     """Returns (root, height in metres). Product stands on z=0 facing -Y."""
     body = mat("Body", lin(s["body"]), metal=s["metal"], rough=0.28, coat=0.6)
     acc = mat("Accent", lin(s["accent"]), metal=0.8 if s["metal"] else 0.0, rough=0.25)
+    glow = mat("Label", lin(s["accent"]), rough=0.35, emit=lin(s["accent"]), estr=0.35)
     root = empty("product")
     if kind == "phone":
         p = phone("Phone", loc=(0, 0, 0.082), body=lin(s["accent"]))
@@ -116,15 +146,14 @@ def build_product(kind, s, label, model):
             cylinder("rim", 0.0315, 0.004, z, mat("Alu", (0.8, 0.8, 0.82), metal=1, rough=0.22), 0.0015, root)
         cylinder("band", 0.0334, 0.012, 0.032, acc, 0.0005, root)
         if label:
-            # wrap flat text around the can
-            t = label_text(label, 0.017, (0, -0.0342, 0.07), acc, root, 0.052)
+            wrap_label(label, 0.017, 0.072, 0.033, glow, root, 0.052)
         return root, 0.118
     if kind == "bottle":
         cylinder("bottle", 0.032, 0.13, 0.065, body, 0.016, root)
         cylinder("neck", 0.013, 0.025, 0.14, body, 0.003, root)
         cylinder("cap", 0.017, 0.028, 0.163, acc, 0.004, root)
         if label:
-            label_text(label, 0.014, (0, -0.0332, 0.07), acc, root, 0.048)
+            wrap_label(label, 0.014, 0.07, 0.032, glow, root, 0.048)
         return root, 0.178
     if kind == "box":
         rbox("box", 0.11, 0.055, 0.15, 0.006, body, loc=(0, 0, 0.075), parent=root)
