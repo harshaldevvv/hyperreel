@@ -7,6 +7,8 @@
 Describe your product. Get a finished launch video: real 3D shots in Blender, kinetic typography,
 cinematic transitions, an emotional voice-over and original music.
 
+**[hyperreel.harshal.dev](https://hyperreel.harshal.dev)**
+
 ![A product film made with HyperReel](assets/demo.gif)
 
 </div>
@@ -35,6 +37,29 @@ Then open Claude Code in your project and say:
 
 > Make a promo video for my product.
 
+## It asks before it writes
+
+HyperReel reads your repo or website first, tells you what it understood, and asks a few questions: who it is for,
+what makes it better, what the viewer should do, where you will post it, and how you want the voice.
+No script is written until you answer.
+
+## Pick your voice
+
+| | |
+|---|---|
+| **Free, on your computer** | [Chatterbox](https://github.com/resemble-ai/chatterbox) (expressive) or [Kokoro](https://github.com/hexgrad/kokoro) (small and fast). Claude walks you through the install. |
+| **Your ElevenLabs key** | Set `ELEVENLABS_API_KEY` in your terminal. It is read from there only, never written to a file. |
+| **Your own voice** | Record on your phone and send one file per line, or one file with pauses. The video is timed to your recording. |
+
+Or no voice at all: kinetic text and music. Details in [references/audio.md](references/audio.md).
+
+## For any kind of business
+
+Each has its own playbook for style, shots, pacing and script angle:
+SaaS, mobile apps, developer tools, physical products, food and drink, beauty, restaurants, local services,
+agencies and consultants, courses, real estate, nonprofits and events.
+See [references/products.md](references/products.md).
+
 ## What you need
 
 | | |
@@ -43,7 +68,7 @@ Then open Claude Code in your project and say:
 | [Blender](https://www.blender.org/download/) 4.2+ | 3D product shots |
 | [Node.js](https://nodejs.org) 20+ | editing and rendering with [Remotion](https://remotion.dev) |
 | [ffmpeg](https://ffmpeg.org) | audio and review sheets |
-| Python 3.10 or 3.11 with `pip install chatterbox-tts` | optional voice-over, runs on your computer |
+| Python 3.10 or 3.11 | only for a voice-over |
 
 A GPU makes Blender and the voice much faster. No paid APIs are required.
 
@@ -55,12 +80,12 @@ A GPU makes Blender and the voice much faster. No paid APIs are required.
 - **Products:** phone and laptop apps (with your real screenshots on screen), cans, bottles, boxes, or any `.glb` 3D model
 - **Formats:** 16:9, 9:16 for Reels / Shorts / TikTok, and 1:1
 - **Text:** seven kinetic type styles and four transitions, never a boring fade
-- **Audio:** local expressive voice-over, plus music and sound effects generated from code, so there is nothing to license
+- **Audio:** your choice of voice (above), plus music and sound effects generated from code, so there is nothing to license
 
 ## How it works
 
 ```
-your product ─▶ Claude writes the script ─▶ Blender renders the 3D shots
+your product ─▶ Claude asks, then writes the script ─▶ Blender renders the 3D shots
              ─▶ film.json (scenes, text, voice) ─▶ Remotion edits and renders ─▶ video.mp4
 ```
 

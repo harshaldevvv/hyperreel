@@ -17,4 +17,5 @@
 - On-screen text is not a transcript: 1 to 5 words that sharpen the spoken line.
 - Hooks that work: "Stop doing X." / "X just changed." / "You are doing X wrong." / a number nobody expects.
 - Every claim must be true and checkable in the user's product. If unsure, cut it.
-- CapitalISED words and "!" push Chatterbox toward more energy; raise `emotion` for hooks (0.8), lower it for proof (0.5).
+- CapitalISED words and "!" push a voice model toward more energy; raise `emotion` for hooks (0.8), lower it for proof (0.5).
+- If a voice model mispronounces the brand name, spell it by sound in `say` ("Hyper Reel"). On-screen text keeps the real spelling.

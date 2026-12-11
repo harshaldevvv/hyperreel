@@ -5,7 +5,8 @@
   "brand": { "bg": "#000", "surface": "#111", "text": "#fff", "muted": "#aaa",
              "primary": "#f80", "primaryLight": "#fb6", "primaryDark": "#730", "accent": "#fd7", "font": "Manrope, sans-serif" },
   "music": "audio/music.wav",          // under public/, "" for none
-  "voice": "",                          // optional voice reference wav for voice.py
+  "voice": "",                          // optional voice reference wav (chatterbox only)
+  "voiceName": "",                      // optional Kokoro voice name or ElevenLabs voice ID
   "scenes": [
     {
       "dur": 90,                         // frames at 30 fps
@@ -13,7 +14,7 @@
       "plate": { "id": "hero", "frames": 90, "screens": { "SCR_Phone": "shots/home.png" } },
       "image": "shots/a.png",            // or "video": "clips/a.mp4" (use one of plate/image/video, or none for a gradient)
       "text": { "style": "mask", "lines": ["Meet Ember."], "accentWord": "Ember", "position": "bottom" },
-      "say": "Meet Ember.", "emotion": 0.6,
+      "say": "Meet Ember.", "emotion": 0.6,  // voice.py / own_audio.py add "vo" and stretch "dur" to fit
       "sfx": "audio/sfx/whoosh-1.wav"
     }
   ]
