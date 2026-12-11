@@ -79,7 +79,7 @@ A GPU makes Blender and the voice much faster. No paid APIs are required.
 - **Styles:** luxury, neon, pastel, minimal, noir, sunset, clay, or add your own
 - **Products:** phone and laptop apps (with your real screenshots on screen), cans, bottles, boxes, or any `.glb` 3D model
 - **Formats:** 16:9, 9:16 for Reels / Shorts / TikTok, and 1:1
-- **Text:** seven kinetic type styles and four transitions, never a boring fade
+- **Text:** twelve title styles (seven kinetic, five art-directed) and nine transitions, never a boring fade
 - **Audio:** your choice of voice (above), plus music and sound effects generated from code, so there is nothing to license
 
 ## How it works
@@ -90,6 +90,21 @@ your product ─▶ Claude asks, then writes the script ─▶ Blender renders t
 ```
 
 Everything is plain code and one config file, so you can ask Claude to change any second of the video.
+
+## Examples
+
+Five showcase films for made-up brands, each with its own art direction. Every one is a `film.json` plus the
+Blender script that models its shots, so Claude (or you) can start from the closest one.
+
+| Brand (fictional) | Business | Look | Files in [`examples/`](examples) |
+|---|---|---|---|
+| Tallyroom | invoicing software | editorial paper desk | `tallyroom.json`, `tallyroom.py` |
+| Driftwell | sleep app | soft night sky | `driftwell.json`, `driftwell.py` |
+| Halo One | wireless headphones | studio product film | `halo-one.json`, `halo-one.py` |
+| Zest Pop | sparkling soda | pop colour, stickers | `zest-pop.json`, `zest-pop.py` |
+| Brightside Home | home cleaning | friendly isometric room | `brightside.json`, `brightside.py` |
+
+Each `.py` file starts with its render command and the images it expects. Their music comes from `examples/music.mjs`.
 
 Try the 3D stage on its own:
 
