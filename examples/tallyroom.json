@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "bg": "#F3EDE0", "surface": "#FFFFFF", "text": "#12332A", "muted": "#5B7167",
+    "primary": "#2E6B55", "primaryLight": "#5A9A80", "primaryDark": "#12332A", "accent": "#D9481F",
+    "font": "Geist, Segoe UI, sans-serif", "headFont": "Georgia, serif",
+    "fonts": [{ "family": "Geist", "file": "fonts/geist.woff2" }]
+  },
+  "look": { "grain": 0.05, "vignette": 0.14, "chroma": 0 },
+  "music": "audio/music.wav",
+  "scenes": [
+    { "dur": 72, "plate": { "id": "chaos", "frames": 84 },
+      "text": { "style": "editorial", "lines": ["Who still", "owes you?"], "accentWord": "owes", "align": "left", "size": 150, "at": [3, 14] },
+      "say": "Wait. Who still owes you money?", "vo": "audio/vo/00.wav", "voAt": 8, "sfx": "audio/sfx/typing-burst.wav", "sfxVolume": 0.25 },
+    { "dur": 84, "transition": "sheet", "plate": { "id": "reveal", "frames": 105 },
+      "text": { "style": "editorial", "kicker": "Tallyroom", "lines": ["Every cent,", "counted."], "accentWord": "counted", "align": "left", "size": 108, "at": [10, 22] },
+      "say": "Tallyroom keeps count for you.", "vo": "audio/vo/01.wav", "voAt": 14, "sfx": "audio/sfx/whoosh-2.wav", "sfxVolume": 0.3 },
+    { "dur": 93, "transition": "sheet", "plate": { "id": "invoice", "frames": 96 },
+      "text": { "style": "editorial", "kicker": "Send", "lines": ["Billed before", "the coffee", "goes cold."], "accentWord": "coffee", "align": "left", "position": "top", "size": 100, "at": [10, 24, 40] },
+      "say": "Send the invoice before your coffee gets cold.", "vo": "audio/vo/02.wav", "voAt": 12, "sfx": "audio/sfx/whoosh-2.wav", "sfxVolume": 0.3 },
+    { "dur": 96, "transition": "sheet", "plate": { "id": "nudge", "frames": 105 },
+      "text": { "style": "editorial", "kicker": "Reminders", "lines": ["It nudges.", "Politely."], "accentWord": "Politely", "align": "left", "size": 128, "at": [30, 52] },
+      "say": "Late payer? It nudges them, politely.", "vo": "audio/vo/03.wav", "voAt": 10, "sfx": "audio/sfx/chime-soft.wav", "sfxVolume": 0.25 },
+    { "dur": 96, "transition": "sheet", "bg": "#12332A",
+      "text": { "style": "editorial", "logo": "ui/logo.svg", "lines": ["Tallyroom"], "sub": "Get paid. Stay friends.", "button": "Send your first invoice", "color": "#F6F0E3", "accent": "#FF7A4D", "size": 170 },
+      "say": "Tallyroom. Get paid. Stay friends.", "vo": "audio/vo/04.wav", "voAt": 14, "sfx": "audio/sfx/whoosh-1.wav", "sfxVolume": 0.3 }
+  ]
+}

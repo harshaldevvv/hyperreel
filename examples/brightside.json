@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "bg": "#FFF6DE", "surface": "#FFFFFF", "text": "#14304A", "muted": "#4D6478",
+    "primary": "#2F7F8F", "primaryLight": "#7CC4D0", "primaryDark": "#14304A", "accent": "#FFC93C",
+    "font": "Manrope, Segoe UI, sans-serif",
+    "fonts": [{ "family": "Manrope", "file": "fonts/manrope.woff2" }]
+  },
+  "look": { "grain": 0.03, "vignette": 0.08, "chroma": 0 },
+  "music": "audio/music.wav",
+  "scenes": [
+    { "dur": 70, "plate": { "id": "messy", "frames": 72 },
+      "text": { "style": "friendly", "lines": ["Your", "weekend", "called."], "accentWord": "weekend", "align": "left", "size": 128, "at": [3, 10, 20] },
+      "say": "Your weekend called. It wants itself back.", "vo": "audio/vo/00.wav", "voAt": 8, "sfx": "audio/sfx/whoosh-2.wav", "sfxVolume": 0.25 },
+    { "dur": 86, "transition": "squeegee", "plate": { "id": "clean", "frames": 92 },
+      "text": { "style": "friendly", "kicker": "Brightside Home", "lines": ["We clean", "it all up."], "accentWord": "clean", "align": "left", "size": 118, "at": [14, 24] },
+      "say": "Brightside Home cleans it all up.", "vo": "audio/vo/01.wav", "voAt": 14, "sfx": "audio/sfx/chime-soft.wav", "sfxVolume": 0.25 },
+    { "dur": 84, "transition": "squeegee", "plate": { "id": "kit", "frames": 92 },
+      "text": { "style": "friendly", "lines": ["Booking is", "this easy."], "items": ["Pick a day", "Pick your rooms", "Done"], "color": "#FFFFFF", "align": "left", "size": 100, "at": [6, 14] },
+      "say": "Pick a day, pick your rooms, done.", "vo": "audio/vo/02.wav", "voAt": 12, "sfx": "audio/sfx/whoosh-2.wav", "sfxVolume": 0.25 },
+    { "dur": 64, "transition": "squeegee", "plate": { "id": "home", "frames": 68 },
+      "text": { "style": "friendly", "lines": ["Then come", "home to", "this."], "accentWord": "this", "align": "left", "size": 100, "at": [8, 15, 24] },
+      "say": "Then come home to this.", "vo": "audio/vo/03.wav", "voAt": 12 },
+    { "dur": 100, "transition": "squeegee", "bg": "#FFC93C",
+      "text": { "style": "friendly", "logo": "ui/logo.svg", "lines": ["Brightside Home"], "sub": "Friendly home cleaning.", "button": "Book your first clean", "accent": "#14304A", "size": 140, "at": [6] },
+      "say": "Brightside Home. Book your first clean.", "vo": "audio/vo/04.wav", "voAt": 16, "sfx": "audio/sfx/chime-soft.wav", "sfxVolume": 0.25 }
+  ]
+}

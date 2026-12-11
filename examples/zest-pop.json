@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "bg": "#12265C", "surface": "#FFFFFF", "text": "#FFFFFF", "muted": "#FFF3C4",
+    "primary": "#FF2E74", "primaryLight": "#FF86B5", "primaryDark": "#B80F4F", "accent": "#FFE24B",
+    "font": "Nunito, Arial Black, sans-serif", "headFont": "Nunito, Arial Black, sans-serif",
+    "fonts": [{ "family": "Nunito", "file": "fonts/nunito.woff2" }]
+  },
+  "look": { "grain": 0.03, "vignette": 0.08, "chroma": 0 },
+  "music": "audio/music.wav",
+  "musicVolume": 0.65,
+  "scenes": [
+    { "dur": 52, "plate": { "id": "drop", "frames": 62 },
+      "text": { "style": "sticker", "lines": ["Hey!", "Thirsty?"], "accentWord": "Thirsty", "align": "left", "size": 165, "at": [6, 26] },
+      "say": "Hey! Thirsty?", "vo": "audio/vo/00.wav", "voAt": 6, "sfx": "audio/sfx/hit-1.wav", "sfxVolume": 0.35 },
+    { "dur": 90, "transition": "blob", "plate": { "id": "spin", "frames": 92 },
+      "text": { "style": "sticker", "kicker": "This is Zest Pop", "lines": ["Real citrus.", "Big fizz."], "accentWord": "fizz", "align": "left", "size": 120, "at": [49, 54, 69, 72] },
+      "say": "This is Zest Pop! Real citrus, big fizz.", "vo": "audio/vo/01.wav", "voAt": 8, "sfx": "audio/sfx/whoosh-1.wav", "sfxVolume": 0.4 },
+    { "dur": 74, "transition": "blob", "plate": { "id": "trio", "frames": 80 },
+      "text": { "style": "sticker", "lines": ["Lemon. Blood orange. Lime."], "vLines": ["Lemon.", "Blood orange.", "Lime."], "accentWord": "Lime", "position": "top", "size": 82, "at": [7, 27, 31, 49] },
+      "say": "Lemon! Blood orange! Lime!", "vo": "audio/vo/02.wav", "voAt": 6, "sfx": "audio/sfx/whoosh-1.wav", "sfxVolume": 0.4 },
+    { "dur": 62, "transition": "blob", "plate": { "id": "ice", "frames": 64 },
+      "text": { "style": "sticker", "lines": ["Crack one", "ice cold."], "accentWord": "cold", "align": "left", "size": 125, "at": [8, 17, 36, 41] },
+      "say": "Crack one open, ice cold.", "vo": "audio/vo/03.wav", "voAt": 8, "sfx": "audio/sfx/whoosh-2.wav", "sfxVolume": 0.4 },
+    { "dur": 96, "transition": "blob", "plate": { "id": "end", "frames": 96 },
+      "text": { "style": "sticker", "logo": "ui/logo.svg", "lines": ["Zest", "Pop"], "accentWord": "Pop", "accent": "#FF2E74", "sub": "Find your fizz.", "button": "Grab a can", "align": "left", "size": 150, "at": [10, 17] },
+      "say": "Zest Pop. Find your fizz!", "vo": "audio/vo/04.wav", "voAt": 14, "sfx": "audio/sfx/hit-1.wav", "sfxVolume": 0.35 }
+  ]
+}

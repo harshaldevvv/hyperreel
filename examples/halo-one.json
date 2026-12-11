@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "bg": "#050506", "surface": "#141417", "text": "#F7F4EF", "muted": "#A6A4A0",
+    "primary": "#FF5A1F", "primaryLight": "#FF8A5C", "primaryDark": "#7A2A0C", "accent": "#FF5A1F",
+    "font": "Bahnschrift, Segoe UI, sans-serif", "headFont": "Bahnschrift, Impact, sans-serif"
+  },
+  "look": { "grain": 0.09, "vignette": 0.5, "chroma": 0.07 },
+  "music": "audio/music.wav",
+  "musicVolume": 0.65,
+  "scenes": [
+    { "dur": 56, "plate": { "id": "macro", "vId": "v/macro", "frames": 75 },
+      "text": { "style": "slam", "lines": ["Hear", "nothing."], "accentWord": "nothing", "align": "left", "vPosition": "bottom", "size": 250, "at": [9, 22] },
+      "say": "Hear nothing.", "vo": "audio/vo/00.wav", "voAt": 10, "sfx": "audio/sfx/riser-2s.wav", "sfxVolume": 0.18 },
+    { "dur": 62, "transition": "flash", "plate": { "id": "waves", "vId": "v/waves", "frames": 78 },
+      "text": { "style": "slam", "lines": ["Except the music."], "vLines": ["Except", "the music."], "accentWord": "music", "position": "top", "size": 165, "at": [10, 20] },
+      "say": "Except the music.", "vo": "audio/vo/01.wav", "voAt": 10, "sfx": "audio/sfx/hit-1.wav", "sfxVolume": 0.4 },
+    { "dur": 102, "transition": "flash", "plate": { "id": "explode", "vId": "v/explode", "frames": 118 },
+      "text": { "style": "slam", "kicker": "Inside", "lines": ["Soft", "cushions.", "Warm sound."], "vLines": ["Soft cushions.", "Warm sound."], "accentWord": "Warm", "align": "left", "vPosition": "top", "size": 122, "at": [12, 24, 60] },
+      "say": "Soft cushions. Deep, warm sound.", "vo": "audio/vo/02.wav", "voAt": 12, "sfx": "audio/sfx/whoosh-3.wav", "sfxVolume": 0.35 },
+    { "dur": 84, "transition": "flash", "plate": { "id": "spin", "vId": "v/spin", "frames": 100 },
+      "text": { "style": "slam", "lines": ["You'll forget", "they're on."], "accentWord": "forget", "position": "bottom", "size": 105, "at": [30, 42] },
+      "say": "All day on your head, and you forget it's there.", "vo": "audio/vo/03.wav", "voAt": 9, "sfx": "audio/sfx/hit-1.wav", "sfxVolume": 0.4 },
+    { "dur": 102, "transition": "flash", "plate": { "id": "end", "vId": "v/end", "frames": 115 },
+      "text": { "style": "slam", "lines": ["Halo", "One"], "vLines": ["Halo One"], "accentWord": "One", "sub": "Wireless headphones", "button": "Close the world out", "align": "left", "vPosition": "top", "size": 220, "at": [6, 13] },
+      "say": "Halo One. Close the world out.", "vo": "audio/vo/04.wav", "voAt": 16, "sfx": "audio/sfx/hit-2.wav", "sfxVolume": 0.45 }
+  ]
+}

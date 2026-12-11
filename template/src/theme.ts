@@ -10,3 +10,6 @@ export const C = {
 };
 export const FPS = 30;
 export const FONT = b.font;
+/** optional display font for headlines: brand.headFont, with brand.fonts [{family, file}] loaded from public/ */
+export const HEAD_FONT: string = (b as { headFont?: string }).headFont ?? b.font;
+export const FONT_FILES = (b as { fonts?: { family: string; file: string; weight?: string }[] }).fonts ?? [];

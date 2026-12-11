@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0;padding:0}body{overflow:hidden;background:transparent}svg{display:block}</style><body><script>
+const id = location.hash.slice(1) || "lemon";
+const F = {
+  lemon:  { bg:"#FFD21F", bg2:"#FFB300", ink:"#12265C", name:"LEMON", pulp:"#FFE96B", rind:"#F5B800", seg:"#FFD52E" },
+  blood:  { bg:"#E8352B", bg2:"#B81E33", ink:"#FFF3D6", name:"BLOOD ORANGE", pulp:"#FF8A5C", rind:"#F4701F", seg:"#E83A3A" },
+  lime:   { bg:"#6FCF2B", bg2:"#3FA61B", ink:"#0E3A22", name:"LIME", pulp:"#DDF58A", rind:"#2F8F1C", seg:"#B4E23C" },
+};
+function slice(cx, cy, r, f) {
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f.rind}"/><circle cx="${cx}" cy="${cy}" r="${r*0.9}" fill="#FFF7DC"/>`;
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * 6.2832 + 0.06, b = (i + 1) / 9 * 6.2832 - 0.06, R = r * 0.82, q = r * 0.1, m = (a + b) / 2;
+    s += `<path d="M${cx+q*Math.cos(m)} ${cy+q*Math.sin(m)}L${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}A${R} ${R} 0 0 1 ${cx+R*Math.cos(b)} ${cy+R*Math.sin(b)}Z" fill="${f.seg}" stroke="${f.seg}" stroke-width="${r*0.03}" stroke-linejoin="round"/>`;
+    for (let k = 0; k < 5; k++) { const t = a + (b - a) * (0.2 + 0.15 * k), d = R * (0.45 + 0.1 * ((k * 3) % 5));
+      s += `<ellipse cx="${cx+d*Math.cos(t)}" cy="${cy+d*Math.sin(t)}" rx="${r*0.07}" ry="${r*0.022}" transform="rotate(${t*57.3} ${cx+d*Math.cos(t)} ${cy+d*Math.sin(t)})" fill="${f.pulp}"/>`; }
+  }
+  return s;
+}
+if (id.startsWith("slice-")) {
+  const f = F[id.slice(6)];
+  document.body.innerHTML = `<svg width="600" height="600">${slice(300,300,298,f)}</svg>`;
+} else {
+  const f = F[id], W = 1650, H = 780;
+  let s = `<svg width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${f.bg}"/>`;
+  for (let i = 0; i < 70; i++) s += `<circle cx="${(i*397)%W}" cy="${(i*211)%H}" r="${5+(i*7)%19}" fill="none" stroke="#fff" stroke-width="4" opacity=".4"/>`;
+  s += slice(150, 560, 230, f) + slice(1500, 190, 230, f);
+  s += `<path d="M0 660 Q 206 590 412 660 T 825 660 T 1237 660 T 1650 660 V780 H0Z" fill="${f.bg2}"/>`;
+  s += `<g font-family="Nunito, 'Arial Black', Arial" font-weight="900" text-anchor="middle" fill="${f.ink}">
+   <text x="825" y="340" font-size="250" textLength="490" lengthAdjust="spacingAndGlyphs" transform="rotate(-6 825 260)">ZEST</text>
+   <text x="825" y="545" font-size="250" textLength="440" lengthAdjust="spacingAndGlyphs" transform="rotate(-6 825 470)">POP!</text>
+   <text x="825" y="72" font-size="40" letter-spacing="8">SPARKLING CITRUS</text>
+   <text x="825" y="635" font-size="${f.name.length>6?50:66}" letter-spacing="10">${f.name}</text></g>`;
+  // back of can
+  s += `<g font-family="Arial" font-weight="900" fill="${f.ink}" text-anchor="middle" opacity=".9"><text x="190" y="150" font-size="52">BIG FIZZ</text><text x="1420" y="560" font-size="52">REAL CITRUS</text></g></svg>`;
+  document.body.innerHTML = s;
+}
+</script>

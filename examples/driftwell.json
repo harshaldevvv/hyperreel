@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "bg": "#0B0F2E", "surface": "#1C2058", "text": "#F6F1FF", "muted": "#B9B2E6",
+    "primary": "#7F68E8", "primaryLight": "#B9A8FF", "primaryDark": "#2B2466", "accent": "#FFD2A8",
+    "font": "Segoe UI, system-ui, sans-serif", "headFont": "Sitka Display, Sitka Text, Georgia, serif"
+  },
+  "look": { "grain": 0.04, "vignette": 0.3, "chroma": 0 },
+  "music": "audio/music.wav",
+  "musicVolume": 0.34,
+  "scenes": [
+    { "dur": 62, "plate": { "id": "moon", "vId": "v/moon", "frames": 80 },
+      "text": { "style": "soft", "lines": ["Still awake?"], "vLines": ["Still", "awake?"], "accentWord": "awake", "align": "left", "vPosition": "bottom", "size": 150, "at": [4] },
+      "say": "Still awake?", "vo": "audio/vo/00.wav", "voAt": 16 },
+    { "dur": 98, "transition": "dissolve", "plate": { "id": "rise", "vId": "v/rise", "frames": 110 },
+      "text": { "style": "soft", "kicker": "Driftwell", "lines": ["A softer way", "to end the day."], "accentWord": "softer", "align": "left", "vPosition": "top", "size": 112, "at": [24, 44] },
+      "say": "Meet Driftwell. A softer way to end the day.", "vo": "audio/vo/01.wav", "voAt": 14, "sfx": "audio/sfx/chime-soft.wav", "sfxVolume": 0.22 },
+    { "dur": 84, "transition": "dissolve", "plate": { "id": "breathe", "vId": "v/breathe", "frames": 100 },
+      "text": { "style": "soft", "lines": ["Breathe in.", "Let it go."], "accentWord": "go", "align": "left", "vPosition": "top", "size": 128, "at": [10, 36] },
+      "say": "Breathe in. And let it go.", "vo": "audio/vo/02.wav", "voAt": 14 },
+    { "dur": 118, "transition": "dissolve", "plate": { "id": "sounds", "vId": "v/sounds", "frames": 130 },
+      "text": { "style": "soft", "lines": ["Rain.", "Ocean.", "A slow story."], "accentWord": "story", "align": "left", "vPosition": "top", "size": 96, "at": [40, 56, 76] },
+      "say": "Fall asleep to rain, the ocean, or a slow story.", "vo": "audio/vo/03.wav", "voAt": 14 },
+    { "dur": 90, "transition": "dissolve", "plate": { "id": "night", "vId": "v/night", "frames": 100 },
+      "text": { "style": "soft", "logo": "ui/logo.svg", "lines": ["Driftwell"], "sub": "Wind down. Drift off.", "button": "Try it tonight", "size": 170, "at": [8] },
+      "say": "Driftwell. Good night.", "vo": "audio/vo/04.wav", "voAt": 18, "sfx": "audio/sfx/chime-soft.wav", "sfxVolume": 0.2 }
+  ]
+}

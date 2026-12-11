@@ -1,4 +1,4 @@
-import bpy, bmesh, math
+import bpy, bmesh, math, os
 from mathutils import Vector
 
 def mat(name, color=(0.5,0.5,0.5), metal=0.0, rough=0.4, emit=None, estr=0.0, coat=0.0):
@@ -145,3 +145,134 @@ def setup_render(res=(1920,1080), samples=48):
     s.view_settings.view_transform = 'AgX'
     s.view_settings.look = 'AgX - Medium High Contrast' if 'AgX - Medium High Contrast' in [i.identifier for i in s.view_settings.bl_rna.properties['look'].enum_items_static] else 'None'
     s.render.fps = 30
+
+# ---------------------------------------------------------------- helpers for custom shot scripts (see examples/*.py)
+
+def lin(hexcol):
+    """#RRGGBB -> linear RGB"""
+    c = [int(hexcol[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+def hmat(name, hexcol, rough=0.5, metal=0.0, glow=0.0, coat=0.0):
+    """material from a hex colour; glow > 0 makes it emit its own colour"""
+    c = lin(hexcol)
+    return mat(name, c, metal=metal, rough=rough, emit=c if glow else None, estr=glow, coat=coat)
+
+def cyl(name, r, h, loc, m, bevel=0.0, rot=(0, 0, 0), parent=None, verts=96):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=verts, location=loc, rotation=rot)
+    o = bpy.context.active_object; o.name = name
+    if bevel:
+        mod = o.modifiers.new("bev", "BEVEL"); mod.width = bevel; mod.segments = 4; mod.limit_method = 'ANGLE'
+    o.data.materials.append(m)
+    bpy.ops.object.shade_smooth_by_angle()
+    if parent: o.parent = parent
+    return o
+
+def ball(name, r, loc, m, parent=None, scale=(1, 1, 1), seg=48):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=r)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    me.materials.append(m)
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.location = loc; o.scale = scale; o.parent = parent
+    return o
+
+def torus(name, R, r, loc, m, rot=(0, 0, 0), parent=None):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=160, minor_segments=32, location=loc, rotation=rot)
+    o = bpy.context.active_object; o.name = name; o.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
+    if parent: o.parent = parent
+    return o
+
+def image_mat(name, path, glow=1.0, rough=0.4, alpha=False, coords="UV"):
+    """Image as a material. glow=1: shows exactly the picture (screens, printed signs); glow=0: lit like paint.
+    coords="Screen" maps a kit.screen() quad."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(os.path.abspath(path)); tex.extension = "CLIP"
+    if coords == "Screen":
+        tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); com = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+        nt.links.new(sep.outputs["X"], com.inputs["X"]); nt.links.new(sep.outputs["Z"], com.inputs["Y"])
+        nt.links.new(com.outputs[0], tex.inputs["Vector"])
+    b.inputs["Roughness"].default_value = rough
+    if glow:
+        b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        b.inputs["Specular IOR Level"].default_value = 0.0
+        nt.links.new(tex.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = glow
+    else:
+        nt.links.new(tex.outputs["Color"], b.inputs["Base Color"])
+    if alpha:
+        nt.links.new(tex.outputs["Alpha"], b.inputs["Alpha"])
+    return m
+
+def screen_image(device, path, glow=1.0):
+    """Put a screenshot on every screen under a phone()/laptop()/monitor() root."""
+    m = image_mat("ui_" + os.path.basename(path), path, glow=glow, coords="Screen")
+    for o in [device, *device.children_recursive]:
+        if o.get("is_screen"):
+            o.data.materials[0] = m
+            o["is_screen"] = 0  # painted in Blender, so Remotion must not draw over it
+
+def world(hexcol, strength=1.0):
+    w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs[0].default_value = (*lin(hexcol), 1); bg.inputs[1].default_value = strength
+    return w
+
+def aim(light_or_obj, target):
+    light_or_obj.rotation_euler = (Vector(target) - Vector(light_or_obj.location)).to_track_quat("-Z", "Y").to_euler()
+    return light_or_obj
+
+def key(o, frame, **values):
+    """key(obj, 10, location=(0,0,1), scale=(1,1,1))"""
+    for attr, v in values.items():
+        setattr(o, attr, v); o.keyframe_insert(attr, frame=frame)
+
+def run_shots(shots, here):
+    """Entry point of a shot script: shots = {name: (frames, build(frames, vertical, here))}.
+    blender -b --factory-startup -P my_shots.py -- --out film/public/plates [--shot a,b] [--res 1280x720] [--still 1,45]
+    Each build() creates the whole scene including bpy.context.scene.camera."""
+    import argparse, json, sys
+    from bpy_extras.object_utils import world_to_camera_view
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--shot", default="")
+    ap.add_argument("--res", default="1280x720")
+    ap.add_argument("--samples", type=int, default=32)
+    ap.add_argument("--still", default="", help="comma list of frames to render instead of the whole shot")
+    a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    W, H = map(int, a.res.split("x"))
+    stills = [int(x) for x in a.still.split(",") if x]
+    for name, (frames, build) in shots.items():
+        if a.shot and name not in a.shot.split(","):
+            continue
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        setup_render((W, H), a.samples)
+        sc = bpy.context.scene
+        sc.frame_start, sc.frame_end = 1, frames
+        build(frames, H > W, here)
+        sc.render.image_settings.file_format = "JPEG"
+        sc.render.image_settings.quality = 93
+        out = os.path.join(os.path.abspath(a.out), name)
+        os.makedirs(out, exist_ok=True)
+        track = {"fps": 30, "w": W, "h": H, "frames": []}
+        for f in range(1, frames + 1):
+            sc.frame_set(f)
+            fr = {}
+            for o in sc.objects:
+                if o.get("is_screen"):
+                    pts = [world_to_camera_view(sc, sc.camera, o.matrix_world @ v.co) for v in o.data.vertices]
+                    if all(p.z > 0 for p in pts):
+                        fr[o.name.split(".")[0]] = [[round(p.x * W, 2), round((1 - p.y) * H, 2)] for p in pts]
+            track["frames"].append(fr)
+            if stills and f not in stills:
+                continue
+            sc.render.filepath = os.path.join(out, f"{f:04d}.jpg")
+            bpy.ops.render.render(write_still=True)
+        with open(os.path.join(out, "track.json"), "w") as fh:
+            json.dump(track, fh)
+        print("HYPERREEL SHOT DONE", out, flush=True)
