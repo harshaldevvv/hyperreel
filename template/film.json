@@ -1,0 +1,14 @@
+{
+  "brand": {
+    "bg": "#0B0806", "surface": "#1B130D", "text": "#FFF6EA", "muted": "#C9B6A2",
+    "primary": "#E8863A", "primaryLight": "#FFB066", "primaryDark": "#7A3A12", "accent": "#FFD27A",
+    "font": "Manrope, system-ui, sans-serif"
+  },
+  "music": "",
+  "scenes": [
+    { "dur": 60, "text": { "style": "blur", "lines": ["Mornings", "are rough."], "accentWord": "rough" } },
+    { "dur": 90, "transition": "leak", "plate": { "id": "hero", "frames": 90 }, "text": { "style": "mask", "lines": ["Meet Ember."], "accentWord": "Ember", "position": "bottom" } },
+    { "dur": 66, "transition": "whip", "text": { "style": "split", "lines": ["Roasted today.", "Not last year."], "accentWord": "today" } },
+    { "dur": 60, "transition": "iris", "text": { "style": "sweep", "lines": ["Ember Roasters"], "accentWord": "Ember" } }
+  ]
+}

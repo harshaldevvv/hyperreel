@@ -1,0 +1,82 @@
+{
+  "brand": {
+    "bg": "#0B0806",
+    "surface": "#1B130D",
+    "text": "#FFF6EA",
+    "muted": "#C9B6A2",
+    "primary": "#E8863A",
+    "primaryLight": "#FFB066",
+    "primaryDark": "#7A3A12",
+    "accent": "#FFD27A",
+    "font": "Manrope, system-ui, sans-serif"
+  },
+  "music": "audio/music.wav",
+  "scenes": [
+    {
+      "dur": 60,
+      "text": {
+        "style": "blur",
+        "lines": [
+          "Mornings",
+          "are rough."
+        ],
+        "accentWord": "rough"
+      },
+      "say": "Mornings are rough.",
+      "emotion": 0.5,
+      "sfx": "audio/sfx/whoosh-1.wav",
+      "vo": "audio/vo/00.wav"
+    },
+    {
+      "dur": 108,
+      "transition": "leak",
+      "plate": {
+        "id": "hero",
+        "frames": 90
+      },
+      "text": {
+        "style": "mask",
+        "lines": [
+          "Meet Ember."
+        ],
+        "accentWord": "Ember",
+        "position": "bottom"
+      },
+      "say": "Meet Ember. Small batch coffee that actually wakes you up!",
+      "emotion": 0.7,
+      "sfx": "audio/sfx/whoosh-1.wav",
+      "vo": "audio/vo/01.wav"
+    },
+    {
+      "dur": 74,
+      "transition": "whip",
+      "text": {
+        "style": "split",
+        "lines": [
+          "Roasted today.",
+          "Not last year."
+        ],
+        "accentWord": "today"
+      },
+      "say": "Roasted today. Not last year.",
+      "emotion": 0.6,
+      "sfx": "audio/sfx/whoosh-1.wav",
+      "vo": "audio/vo/02.wav"
+    },
+    {
+      "dur": 85,
+      "transition": "iris",
+      "text": {
+        "style": "sweep",
+        "lines": [
+          "Ember Roasters"
+        ],
+        "accentWord": "Ember"
+      },
+      "say": "Ember Roasters. Taste the difference.",
+      "emotion": 0.5,
+      "sfx": "audio/sfx/whoosh-1.wav",
+      "vo": "audio/vo/03.wav"
+    }
+  ]
+}
