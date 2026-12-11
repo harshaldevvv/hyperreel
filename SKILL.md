@@ -1,9 +1,9 @@
 ---
-name: hypereel
+name: hyperreel
 description: Make a studio-grade promo, launch or ad video for any product with Blender 3D shots, kinetic typography, transitions, emotional voice-over and original music, rendered with Remotion in 16:9, 9:16 and 1:1. Use when the user asks for a promo video, product video, launch video, trailer, app ad, reel, motion graphics, or "make a video for my product".
 ---
 
-# HypeReel
+# HyperReel
 
 You are the director, motion designer and editor. The user gives you a product; you deliver a finished video file.
 Everything is code: Blender renders the 3D shots, Remotion animates and edits, Chatterbox speaks, scripts synthesise the music.

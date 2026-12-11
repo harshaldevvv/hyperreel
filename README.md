@@ -1,19 +1,19 @@
 <div align="center">
 
-# 🎬 HypeReel
+# 🎬 HyperReel
 
 **Your AI motion designer. One skill that turns Claude into a promo video studio.**
 
 Describe your product. Get a finished launch video: real 3D shots in Blender, kinetic typography,
 cinematic transitions, an emotional voice-over and original music.
 
-![A product film made with HypeReel](assets/demo.gif)
+![A product film made with HyperReel](assets/demo.gif)
 
 </div>
 
 ## Made with this pipeline
 
-The [FlowLink](https://flowlink.harshal.dev) launch film, built with Claude and Blender. HypeReel is that pipeline, packaged.
+The [FlowLink](https://flowlink.harshal.dev) launch film, built with Claude and Blender. HyperReel is that pipeline, packaged.
 
 ![FlowLink promo highlights](assets/flowlink.gif)
 
@@ -22,13 +22,13 @@ The [FlowLink](https://flowlink.harshal.dev) launch film, built with Claude and 
 macOS / Linux:
 
 ```bash
-git clone https://github.com/harshaldevvv/hypereel ~/.claude/skills/hypereel
+git clone https://github.com/harshaldevvv/hyperreel ~/.claude/skills/hyperreel
 ```
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/harshaldevvv/hypereel "$HOME\.claude\skills\hypereel"
+git clone https://github.com/harshaldevvv/hyperreel "$HOME\.claude\skills\hyperreel"
 ```
 
 Then open Claude Code in your project and say:
@@ -49,7 +49,7 @@ A GPU makes Blender and the voice much faster. No paid APIs are required.
 
 ## Any product, any art style
 
-![Three art styles rendered by HypeReel](assets/styles.jpg)
+![Three art styles rendered by HyperReel](assets/styles.jpg)
 
 - **Styles:** luxury, neon, pastel, minimal, noir, sunset, clay, or add your own
 - **Products:** phone and laptop apps (with your real screenshots on screen), cans, bottles, boxes, or any `.glb` 3D model
@@ -77,4 +77,4 @@ blender -b --factory-startup -P blender/stage.py -- --product can --style luxury
 [MIT](LICENSE). Videos you make are yours. Remotion has its [own licence](https://www.remotion.dev/license)
 (free for individuals and small teams; larger companies need a paid one).
 
-Made by [Harshal](https://harshal.dev). If HypeReel saves you an editor's invoice, leave a ⭐.
+Made by [Harshal](https://harshal.dev). If HyperReel saves you an editor's invoice, leave a ⭐.

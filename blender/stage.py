@@ -1,4 +1,4 @@
-"""HypeReel product stage: one command, a lit and animated product shot in any art style.
+"""HyperReel product stage: one command, a lit and animated product shot in any art style.
 
 blender -b --factory-startup -P blender/stage.py -- --product can --style luxury --move orbit \
         --out film/public/plates/hero --frames 90 --res 1920x1080 [--label "EMBER"] [--model shoe.glb] [--still 45]
@@ -275,7 +275,7 @@ def main():
         bpy.ops.render.render(write_still=True)
     with open(os.path.join(out, "track.json"), "w") as fh:
         json.dump(track, fh)
-    print("HYPEREEL DONE", out)
+    print("HYPERREEL DONE", out)
 
 
 main()
